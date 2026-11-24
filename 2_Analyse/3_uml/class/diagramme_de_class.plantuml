@@ -1,0 +1,25 @@
+@startuml
+
+class Patient {
+    -idPatient : int
+    -nom : String
+    -prenom : String
+    -telephone : String
+    +enregistrer() : void
+    +consulter() : void
+    +modifier() : void
+}
+
+class RendezVous {
+    -idRendezVous : int
+    -date : Date
+    -heure : Time
+    +creer() : void
+    +consulter() : void
+    +modifier() : void
+    +supprimer() : void
+}
+
+Patient "1" -- "0..*" RendezVous : possède
+
+@enduml

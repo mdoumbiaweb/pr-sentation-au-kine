@@ -1,0 +1,12 @@
+Inventaire de cas d'utilisation
+
+Acteur humain
+-kinésithérapeute
+
+Acteur non humain
+-aucun
+
+Cas d'utilisation
+-créer un rendez-vous
+-modifier un rendez-vous
+-supprimer un rendez-vous

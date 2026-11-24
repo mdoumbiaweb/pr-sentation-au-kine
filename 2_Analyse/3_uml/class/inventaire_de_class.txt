@@ -1,0 +1,29 @@
+Inventaire des classes
+
+Classe Patient
+Attributs
+-idPatient
+-nom
+-prenom
+-telephone
+
+Méthodes
+-enregistrer()
+-consulter()
+-modifier()
+
+Classe RendezVous
+Attributs
+-idRendezVous
+-date
+-heure
+
+Méthodes
+-creer()
+-consulter()
+-modifier()
+-supprimer()
+
+Association proposée
+-un patient peut avoir zéro ou plusieurs rendez-vous
+-un rendez-vous concerne un seul patient

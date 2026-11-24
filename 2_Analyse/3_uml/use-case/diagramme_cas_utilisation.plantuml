@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+
+actor "Kinésithérapeute" as Kine
+
+rectangle "Application de gestion des rendez-vous" {
+    usecase "Créer un rendez-vous" as Creer
+    usecase "Modifier un rendez-vous" as Modifier
+    usecase "Supprimer un rendez-vous" as Supprimer
+}
+
+Kine -- Creer
+Kine -- Modifier
+Kine -- Supprimer
+
+@enduml
