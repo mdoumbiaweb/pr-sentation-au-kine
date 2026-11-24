@@ -1,0 +1,131 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Verify Symfony pages",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Symfony pages check",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Prepare page directories",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Test task",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "PHP information",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Make templates",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Create new file templates",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "File creation task",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Ensure folders",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Create templates files",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check paths",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Testing generated files",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Create new Twig page",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Create actual template",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-v"
+			],
+			"isBackground": false
+		}
+	]
+}
