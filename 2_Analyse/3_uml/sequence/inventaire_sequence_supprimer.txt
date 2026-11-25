@@ -1,0 +1,31 @@
+@startuml
+
+title Supprimer un rendez-vous - Scénario nominal
+
+participant "Kinésithérapeute" as Kine
+participant "Application de gestion des rendez-vous" as Application
+
+'Le rendez-vous existe déjà.
+'Ce scénario suppose une suppression confirmée et réussie.
+
+Kine -> Application : Demander la liste des rendez-vous
+activate Application
+Application -> Application : Retrouver les rendez-vous
+Application --> Kine : Afficher la liste des rendez-vous
+deactivate Application
+
+Kine -> Application : Sélectionner un rendez-vous\net demander sa suppression
+activate Application
+Application --> Kine : Demander la confirmation de suppression
+deactivate Application
+
+Kine -> Application : Confirmer la suppression du rendez-vous
+activate Application
+
+Application -> Application : Vérifier que le rendez-vous existe
+Application -> Application : Supprimer le rendez-vous
+
+Application --> Kine : Confirmer la suppression\net afficher la liste mise à jour
+deactivate Application
+
+@enduml

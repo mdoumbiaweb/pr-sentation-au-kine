@@ -1,0 +1,31 @@
+@startuml
+
+title Modifier un rendez-vous - Scénario nominal
+
+participant "Kinésithérapeute" as Kine
+participant "Application de gestion des rendez-vous" as Application
+
+'Le rendez-vous existe déjà.
+'Ce scénario suppose des informations valides et une modification réussie.
+
+Kine -> Application : Demander la liste des rendez-vous
+activate Application
+Application -> Application : Retrouver les rendez-vous
+Application --> Kine : Afficher la liste des rendez-vous
+deactivate Application
+
+Kine -> Application : Sélectionner un rendez-vous à modifier
+activate Application
+Application --> Kine : Afficher le formulaire de modification\navec les informations actuelles
+deactivate Application
+
+Kine -> Application : Modifier la date et l'heure\npuis valider le formulaire
+activate Application
+
+Application -> Application : Vérifier les informations saisies
+Application -> Application : Enregistrer les modifications du rendez-vous
+
+Application --> Kine : Confirmer la modification\net afficher le rendez-vous mis à jour
+deactivate Application
+
+@enduml

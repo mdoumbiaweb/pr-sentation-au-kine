@@ -1,0 +1,25 @@
+@startuml
+
+title Créer un rendez-vous - Scénario nominal
+
+participant "Kinésithérapeute" as Kine
+participant "Application de gestion des rendez-vous" as Application
+
+'Le patient concerné est déjà enregistré.
+'Ce scénario suppose des informations valides et un enregistrement réussi.
+
+Kine -> Application : Demander le formulaire de création d'un rendez-vous
+activate Application
+Application --> Kine : Afficher le formulaire de création
+deactivate Application
+
+Kine -> Application : Sélectionner le patient, saisir la date\net l'heure, puis valider
+activate Application
+
+Application -> Application : Vérifier les informations saisies
+Application -> Application : Enregistrer le rendez-vous\net l'associer au patient
+
+Application --> Kine : Confirmer la création\net afficher le rendez-vous
+deactivate Application
+
+@enduml
