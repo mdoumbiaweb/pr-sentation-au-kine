@@ -20,6 +20,6 @@ class RendezVous {
     +supprimer() : void
 }
 
-Patient "1" -- "0..*" RendezVous : possède
+Patient "1" -- "0..*" RendezVous : avoir
 
 @enduml
