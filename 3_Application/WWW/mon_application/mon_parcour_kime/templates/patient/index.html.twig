@@ -1,44 +1,53 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Patient index{% endblock %}
+{% block title %}Patients{% endblock %}
 
 {% block body %}
+    <div class="container">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Votre espace cabinet</p>
+                <h1 id="page-title">Les patients, en toute simplicité.</h1>
+                <p class="page-intro">Retrouvez et gérez les fiches de vos patients au même endroit.</p>
+            </div>
+            <a class="button button-primary" href="{{ path('app_patient_new') }}"><span aria-hidden="true">+</span> Ajouter un patient</a>
+        </section>
 
-{% block navigation %}
-{% include 'menu/menu.html.twig'%}
-{% endblock %}
-
-    <h1>Patient index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Prenom</th>
-                <th>Telephone</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for patient in patients %}
-            <tr>
-                <td>{{ patient.id }}</td>
-                <td>{{ patient.Nom }}</td>
-                <td>{{ patient.Prenom }}</td>
-                <td>{{ patient.Telephone }}</td>
-                <td>
-                    <a href="{{ path('app_patient_show', {'id': patient.id}) }}">show</a>
-                    <a href="{{ path('app_patient_edit', {'id': patient.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_patient_new') }}">Create new</a>
+        <section class="card" aria-labelledby="patients-title">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">Votre répertoire</p>
+                    <h2 id="patients-title">Liste des patients</h2>
+                </div>
+                <span class="count">{{ patients|length }} patient{{ patients|length > 1 ? 's' : '' }}</span>
+            </div>
+            {% if patients is empty %}
+                <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">+</span>
+                    <h3>Aucun patient enregistré</h3>
+                    <p>Commencez par ajouter une fiche pour retrouver ici vos patients.</p>
+                    <a class="button button-primary" href="{{ path('app_patient_new') }}">Ajouter un patient</a>
+                </div>
+            {% else %}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Nom</th><th scope="col">Prénom</th><th scope="col">Téléphone</th><th scope="col">Actions</th></tr></thead>
+                        <tbody>
+                        {% for patient in patients %}
+                            <tr>
+                                <td><strong>{{ patient.Nom }}</strong></td>
+                                <td>{{ patient.Prenom }}</td>
+                                <td>{{ patient.Telephone }}</td>
+                                <td class="table-actions">
+                                    <a href="{{ path('app_patient_show', {'id': patient.id}) }}" aria-label="Voir la fiche de {{ patient.Prenom }} {{ patient.Nom }}">Voir</a>
+                                    <a href="{{ path('app_patient_edit', {'id': patient.id}) }}" aria-label="Modifier la fiche de {{ patient.Prenom }} {{ patient.Nom }}">Modifier</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    </div>
 {% endblock %}

@@ -1,37 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}RendezVous index{% endblock %}
+{% block title %}Rendez-vous{% endblock %}
 
 {% block body %}
-    <h1>RendezVous index</h1>
+    <div class="container">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Votre espace cabinet</p>
+                <h1 id="page-title">Vos rendez-vous, en un coup d'œil.</h1>
+                <p class="page-intro">Organisez les rendez-vous de vos patients en toute simplicité.</p>
+            </div>
+            <a class="button button-primary" href="{{ path('app_rendez_vous_new') }}"><span aria-hidden="true">+</span> Ajouter un rendez-vous</a>
+        </section>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Date</th>
-                <th>Heure</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for rendez_vou in rendez_vouses %}
-            <tr>
-                <td>{{ rendez_vou.id }}</td>
-                <td>{{ rendez_vou.Date ? rendez_vou.Date|date('Y-m-d') : '' }}</td>
-                <td>{{ rendez_vou.Heure ? rendez_vou.Heure|date('H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_rendez_vous_show', {'id': rendez_vou.id}) }}">show</a>
-                    <a href="{{ path('app_rendez_vous_edit', {'id': rendez_vou.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_rendez_vous_new') }}">Create new</a>
+        <section class="card" aria-labelledby="appointments-title">
+            <div class="card-heading">
+                <div><p class="eyebrow">Votre planning</p><h2 id="appointments-title">Liste des rendez-vous</h2></div>
+                <span class="count">{{ rendez_vouses|length }} rendez-vous</span>
+            </div>
+            {% if rendez_vouses is empty %}
+                <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">+</span>
+                    <h3>Aucun rendez-vous enregistré</h3>
+                    <p>Les rendez-vous que vous ajoutez apparaîtront ici.</p>
+                    <a class="button button-primary" href="{{ path('app_rendez_vous_new') }}">Ajouter un rendez-vous</a>
+                </div>
+            {% else %}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Patient</th><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Actions</th></tr></thead>
+                        <tbody>
+                        {% for rendez_vou in rendez_vouses %}
+                            <tr>
+                                <td><strong>{{ rendez_vou.patient.Prenom }} {{ rendez_vou.patient.Nom }}</strong></td>
+                                <td>{{ rendez_vou.Date ? rendez_vou.Date|date('d/m/Y') : '' }}</td>
+                                <td>{{ rendez_vou.Heure ? rendez_vou.Heure|date('H:i') : '' }}</td>
+                                <td class="table-actions">
+                                    <a href="{{ path('app_rendez_vous_show', {'id': rendez_vou.id}) }}" aria-label="Voir le rendez-vous numéro {{ rendez_vou.id }}">Voir</a>
+                                    <a href="{{ path('app_rendez_vous_edit', {'id': rendez_vou.id}) }}" aria-label="Modifier le rendez-vous numéro {{ rendez_vou.id }}">Modifier</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    </div>
 {% endblock %}

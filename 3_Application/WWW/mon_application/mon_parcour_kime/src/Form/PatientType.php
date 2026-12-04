@@ -12,9 +12,9 @@ class PatientType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('Nom')
-            ->add('Prenom')
-            ->add('Telephone')
+            ->add('Nom', null, ['label' => 'Nom'])
+            ->add('Prenom', null, ['label' => 'Prénom'])
+            ->add('Telephone', null, ['label' => 'Téléphone'])
         ;
     }
 

@@ -1,0 +1,84 @@
+Discours oral - Présentation de la partie UML
+
+Introduction
+
+Je vais vous présenter les diagrammes que nous avons préparés pour imaginer
+notre application de gestion des rendez-vous.
+
+Le mot UML désigne une façon de représenter une application avant de la
+construire. On peut comparer cela au plan d'une maison : le plan aide à
+comprendre ce que l'on veut faire avant de commencer les travaux.
+
+Ces diagrammes ne sont pas le programme de l'application. Ils nous aident à
+décrire son fonctionnement et à nous mettre d'accord sur les besoins.
+
+Le diagramme des cas d'utilisation
+
+Le premier diagramme montre qui utilise l'application et ce que cette personne
+peut y faire.
+
+Ici, la personne représentée est le kinésithérapeute. Le diagramme montre trois
+actions : créer un rendez-vous, modifier un rendez-vous et supprimer un
+rendez-vous.
+
+En termes simples, ce diagramme répond à la question : « À quoi l'application
+doit-elle servir pour le kinésithérapeute ? »
+
+Le diagramme des classes
+
+Le deuxième diagramme présente les principales informations que l'application
+doit organiser.
+
+Nous avons représenté deux éléments. Le premier est le patient, avec son nom,
+son prénom et son numéro de téléphone. Le deuxième est le rendez-vous, avec sa
+date et son heure.
+
+Le lien entre les deux montre qu'un patient peut avoir plusieurs rendez-vous,
+et qu'un rendez-vous concerne un seul patient.
+
+Ce diagramme nous aide donc à répondre à la question : « Quelles informations
+l'application doit-elle garder et comment sont-elles liées ? »
+
+Les diagrammes de séquence
+
+Les trois autres diagrammes racontent, dans l'ordre, ce qui se passe quand on
+crée, modifie ou supprime un rendez-vous.
+
+Pour créer un rendez-vous, le kinésithérapeute demande le formulaire,
+sélectionne un patient, indique une date et une heure, puis valide. L'application
+vérifie les informations, enregistre le rendez-vous et confirme qu'il a été
+créé.
+
+Pour modifier un rendez-vous, le kinésithérapeute consulte la liste, choisit
+un rendez-vous, change les informations nécessaires et valide. L'application
+enregistre les changements et confirme la mise à jour.
+
+Pour supprimer un rendez-vous, le kinésithérapeute le choisit dans la liste.
+L'application demande une confirmation. Après cette confirmation, elle
+supprime le rendez-vous et montre la liste mise à jour.
+
+Ces exemples décrivent le déroulement prévu lorsque les informations sont
+valides et que l'action aboutit. Ils nous aident à vérifier que chaque étape
+est compréhensible avant de développer l'application.
+
+Conclusion
+
+Ces diagrammes nous permettent de transformer une idée en descriptions
+claires : les actions possibles, les informations à organiser et les étapes
+à suivre.
+
+En tant que personne non-voyante, je peux participer à ce travail en décrivant
+les besoins et les étapes sous forme de texte structuré. Les diagrammes UML
+que nous avons préparés sont également décrits dans des fichiers texte. Cela
+me permet de travailler sur leur contenu avec des outils adaptés, puis de
+partager une représentation compréhensible avec l'équipe.
+
+L'objectif est le même pour tout le monde : comprendre le besoin et préparer
+une application utile, avant de la construire.
+
+Note pour la présentation
+
+Le diagramme des cas d'utilisation porte actuellement sur les rendez-vous.
+Les informations du patient sont représentées dans le diagramme des classes.
+Les scénarios de séquence présentés ici décrivent le cas normal, et non les
+erreurs possibles.

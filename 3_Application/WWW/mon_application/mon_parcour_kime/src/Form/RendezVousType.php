@@ -14,10 +14,11 @@ class RendezVousType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('Date')
-            ->add('Heure')
+            ->add('Date', null, ['label' => 'Date'])
+            ->add('Heure', null, ['label' => 'Heure'])
             ->add('patient', EntityType::class, [
                 'class' => Patient::class,
+                'label' => 'Patient',
                 'choice_label' => function (Patient $patient): string {
                     return $patient->getNom() . ' ' . $patient->getPrenom();
                 },

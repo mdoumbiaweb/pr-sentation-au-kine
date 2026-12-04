@@ -1,3 +1,12 @@
-<button><a href="{{ path('app_patient_index')}}">Accueil</a></button>
-<button><a href="{{ path('app_patient_new')}}">Ajouter un patient</a></button>
-<button><a href="{{ path('app_rendez_vous_index')}}">Mes rendez-vous</a></button>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{{ path('app_patient_index') }}">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-text"><strong>Mon Parcours Kiné</strong><span>Votre espace cabinet</span></span>
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_patient_index') }}"{% if app.request.attributes.get('_route') starts with 'app_patient_' %} aria-current="{{ app.request.attributes.get('_route') == 'app_patient_index' ? 'page' : 'location' }}"{% endif %}>Patients</a>
+            <a href="{{ path('app_rendez_vous_index') }}"{% if app.request.attributes.get('_route') starts with 'app_rendez_vous_' %} aria-current="{{ app.request.attributes.get('_route') == 'app_rendez_vous_index' ? 'page' : 'location' }}"{% endif %}>Rendez-vous</a>
+        </nav>
+    </div>
+</header>

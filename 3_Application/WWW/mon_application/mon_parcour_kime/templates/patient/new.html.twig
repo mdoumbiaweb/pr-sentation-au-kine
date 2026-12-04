@@ -1,17 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Patient{% endblock %}
+{% block title %}Ajouter un patient{% endblock %}
 
 {% block body %}
-
-{% block navigation %}
-{% include 'menu/menu.html.twig'%}
-{% endblock %}
-
-
-    <h1>Create new Patient</h1>
-
-    {{ include('patient/_form.html.twig') }}
-
-    <a href="{{ path('app_patient_index') }}">back to list</a>
+    <div class="container narrow">
+        <a class="back-link" href="{{ path('app_patient_index') }}">← Retour aux patients</a>
+        <div class="page-heading">
+            <div><p class="eyebrow">Votre répertoire</p><h1>Ajouter un patient</h1><p class="page-intro">Renseignez les informations de la fiche patient.</p></div>
+        </div>
+        <section class="card form-card" aria-label="Informations du patient">
+            {{ include('patient/_form.html.twig') }}
+        </section>
+    </div>
 {% endblock %}

@@ -1,4 +1,4 @@
 Cahier des charges simplifié
 L’application devra permettre au kinésithérapeute de :
-enregistrer, retrouver et mettre à jour les informations utiles sur les patients ;
+me  enregistrer, retrouver et mettre à jour les informations utiles sur les patients ;
 créer, consulter et modifier les rendez-vous ;

@@ -1,13 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit RendezVous{% endblock %}
+{% block title %}Modifier un rendez-vous{% endblock %}
 
 {% block body %}
-    <h1>Edit RendezVous</h1>
-
-    {{ include('rendez_vous/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_rendez_vous_index') }}">back to list</a>
-
-    {{ include('rendez_vous/_delete_form.html.twig') }}
+    <div class="container narrow">
+        <a class="back-link" href="{{ path('app_rendez_vous_index') }}">← Retour aux rendez-vous</a>
+        <div class="page-heading">
+            <div><p class="eyebrow">Votre planning</p><h1>Modifier le rendez-vous</h1><p class="page-intro">Mettez à jour les informations du rendez-vous.</p></div>
+        </div>
+        <section class="card form-card" aria-label="Informations du rendez-vous">
+            {{ include('rendez_vous/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+        </section>
+        <div class="danger-zone">{{ include('rendez_vous/_delete_form.html.twig') }}</div>
+    </div>
 {% endblock %}

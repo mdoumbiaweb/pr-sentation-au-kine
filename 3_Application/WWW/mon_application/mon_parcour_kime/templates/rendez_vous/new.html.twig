@@ -1,11 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New RendezVous{% endblock %}
+{% block title %}Ajouter un rendez-vous{% endblock %}
 
 {% block body %}
-    <h1>Create new RendezVous</h1>
-
-    {{ include('rendez_vous/_form.html.twig') }}
-
-    <a href="{{ path('app_rendez_vous_index') }}">back to list</a>
+    <div class="container narrow">
+        <a class="back-link" href="{{ path('app_rendez_vous_index') }}">← Retour aux rendez-vous</a>
+        <div class="page-heading">
+            <div><p class="eyebrow">Votre planning</p><h1>Ajouter un rendez-vous</h1><p class="page-intro">Choisissez une date, une heure et un patient.</p></div>
+        </div>
+        <section class="card form-card" aria-label="Informations du rendez-vous">
+            {{ include('rendez_vous/_form.html.twig') }}
+        </section>
+    </div>
 {% endblock %}
