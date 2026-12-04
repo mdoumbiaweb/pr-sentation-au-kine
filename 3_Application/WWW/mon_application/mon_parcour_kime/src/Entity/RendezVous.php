@@ -17,8 +17,12 @@ class RendezVous
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $Date = null;
 
-    #[ORM\Column]
-    private ?\DateTime $Heure = null;
+    #[ORM\Column(type: Types::TIME_MUTABLE)]
+private ?\DateTime $Heure = null;
+
+    #[ORM\ManyToOne(inversedBy: 'rendezVous')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Patient $patient = null;
 
     public function getId(): ?int
     {
@@ -45,6 +49,18 @@ class RendezVous
     public function setHeure(\DateTime $Heure): static
     {
         $this->Heure = $Heure;
+
+        return $this;
+    }
+
+    public function getPatient(): ?Patient
+    {
+        return $this->patient;
+    }
+
+    public function setPatient(?Patient $patient): static
+    {
+        $this->patient = $patient;
 
         return $this;
     }
